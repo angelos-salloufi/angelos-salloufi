@@ -1,0 +1,44 @@
+name: Update Profile Languages
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/scripts/languages.py
+      - .github/workflows/profile-languages.yml
+  schedule:
+    - cron: '43 7 * * *'
+
+concurrency:
+  group: profile-language-card
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Build the chart
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROFILE_OWNER: ${{ github.repository_owner }}
+          PROFILE_REPOSITORY: ${{ github.repository }}
+        run: python3 .github/scripts/languages.py "$PROFILE_OWNER" "$PROFILE_REPOSITORY" languages.svg
+      - name: Update the image when it changes
+        env:
+          PROFILE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          git add languages.svg
+          if git diff --cached --quiet -- languages.svg; then
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "Update profile language chart"
+          git push origin "HEAD:refs/heads/$PROFILE_BRANCH"

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deep Signal</title>
+  <meta name="puzzle-seed" content="190318">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #e6f4f4;
+      --muted: #a7bbc6;
+      --line: #264657;
+      --panel: #0e2331;
+      --gold: #ffd675;
+      --blue: #70eadb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(ellipse at 75% 15%, #143442, #091721 65%);
+      color: var(--ink);
+      font: 16px/1.5 system-ui, sans-serif;
+    }
+    .arcade {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 430px);
+      align-items: center;
+      gap: clamp(24px, 5vw, 70px);
+      max-width: 1032px;
+      width: 100%;
+      padding: clamp(24px, 5vw, 60px);
+    }
+    h1 {
+      font: 700 clamp(42px, 6vw, 84px)/0.96 system-ui, sans-serif;
+      letter-spacing: -0.07em;
+      margin: 10px 0 24px;
+    }
+    h1 span { color: var(--blue); }
+    p { color: var(--muted); margin: 0 0 16px; }
+    .instructions { max-width: 33ch; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    button {
+      font: inherit;
+      color: var(--ink);
+      cursor: pointer;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #102837;
+    }
+    button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+    .controls button { padding: 6px 11px; }
+    .controls button:hover:not(:disabled) { background: #204252; }
+    .controls button:disabled { opacity: 0.45; cursor: default; }
+    .board-panel {
+      padding: clamp(12px, 2.4vw, 22px);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      box-shadow: 0 24px 70px #0005;
+    }
+    .board-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      color: var(--blue);
+      font: 700 12px/1.5 ui-monospace, monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: clamp(4px, 1vw, 8px);
+    }
+    .tile {
+      position: relative;
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1;
+      padding: 0;
+      border-radius: clamp(5px, 1vw, 10px);
+      background: #152f3e;
+    }
+    .tile[aria-pressed="true"] { background: #254c52; border-color: #427477; }
+    .tile:hover { border-color: var(--blue); }
+    .tile::before {
+      content: '';
+      width: 22%;
+      aspect-ratio: 1;
+      border: 2px solid #5b7788;
+      border-radius: 50%;
+    }
+    .tile[aria-pressed="true"]::before {
+      border-color: var(--gold);
+      background: var(--gold);
+      box-shadow: 0 0 15px #ffd6757d;
+    }
+    #status { font-size: 13px; margin: 12px 0 0; min-height: 1.5em; }
+    #status.won { color: var(--gold); }
+    @media (max-width: 680px) {
+      .arcade { grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 470px; }
+      h1 { margin-bottom: 14px; }
+      .controls { margin-top: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="arcade">
+    <section>
+      <h1>Deep <span>Signal</span></h1>
+      <p class="instructions">Bring every beacon online. Tap a beacon to flip it and its neighbors above, below, left and right.</p>
+      <div class="controls">
+        <button id="undo" type="button" disabled>Undo</button>
+        <button id="reset" type="button">Reset</button>
+        <button id="next" type="button">New board</button>
+      </div>
+    </section>
+    <section class="board-panel" aria-label="Beacon puzzle">
+      <div class="board-head">
+        <span>Beacon array</span>
+        <span id="moves">0 moves</span>
+      </div>
+      <div id="board" class="board" role="group" aria-label="7 by 7 board. Use arrow keys to navigate, then press Space or Enter to flip a beacon."></div>
+      <p id="status" role="status"></p>
+    </section>
+  </main>
+  <script>
+    const size = 7;
+    const total = size * size;
+    const initialSeed = Number(document.querySelector('meta[name="puzzle-seed"]').content);
+    const board = document.querySelector('#board');
+    const status = document.querySelector('#status');
+    const moves = document.querySelector('#moves');
+    const undo = document.querySelector('#undo');
+    const history = [];
+    let seed = initialSeed;
+    let active = 0;
+    let beacons;
+
+    function neighbors(index) {
+      const row = Math.floor(index / size);
+      const column = index % size;
+      return [
+        index,
+        ...(row > 0 ? [index - size] : []),
+        ...(row < size - 1 ? [index + size] : []),
+        ...(column > 0 ? [index - 1] : []),
+        ...(column < size - 1 ? [index + 1] : []),
+      ];
+    }
+
+    function flip(state, index) {
+      for (const neighbor of neighbors(index)) {
+        state[neighbor] = !state[neighbor];
+      }
+    }
+
+    function makeBoard(value) {
+      const state = Array(total).fill(true);
+      const used = new Set();
+      let random = value >>> 0;
+      while (used.size < 10) {
+        random = (Math.imul(random, 1664525) + 1013904223) >>> 0;
+        const index = (random >>> 8) % total;
+        if (used.has(index)) continue;
+        used.add(index);
+        flip(state, index);
+      }
+      if (state.every(Boolean)) flip(state, 0);
+      return state;
+    }
+
+    function focusTile(index, moveFocus) {
+      tiles[active].tabIndex = -1;
+      active = index;
+      tiles[active].tabIndex = 0;
+      if (moveFocus) tiles[active].focus();
+    }
+
+    const tiles = Array.from({ length: total }, (_, index) => {
+      const tile = document.createElement('button');
+      tile.type = 'button';
+      tile.className = 'tile';
+      tile.tabIndex = index === 0 ? 0 : -1;
+      tile.setAttribute('aria-label', `Row ${Math.floor(index / size) + 1}, column ${index % size + 1}`);
+      tile.addEventListener('focus', () => focusTile(index, false));
+      tile.addEventListener('click', () => {
+        if (beacons.every(Boolean)) return;
+        flip(beacons, index);
+        history.push(index);
+        render();
+      });
+      return tile;
+    });
+    board.append(...tiles);
+    board.addEventListener('keydown', (event) => {
+      const row = Math.floor(active / size);
+      const column = active % size;
+      const destinations = {
+        ArrowUp: row > 0 ? active - size : active,
+        ArrowDown: row < size - 1 ? active + size : active,
+        ArrowLeft: column > 0 ? active - 1 : active,
+        ArrowRight: column < size - 1 ? active + 1 : active,
+      };
+      if (!Object.hasOwn(destinations, event.key)) return;
+      event.preventDefault();
+      focusTile(destinations[event.key], true);
+    });
+
+    function render() {
+      const offline = beacons.filter((beacon) => !beacon).length;
+      for (const [index, tile] of tiles.entries()) {
+        tile.setAttribute('aria-pressed', String(beacons[index]));
+      }
+      moves.textContent = `${history.length} ${history.length === 1 ? 'move' : 'moves'}`;
+      status.textContent = offline === 0
+        ? 'Signal restored.'
+        : `${offline} ${offline === 1 ? 'beacon' : 'beacons'} offline.`;
+      status.classList.toggle('won', offline === 0);
+      undo.disabled = history.length === 0;
+    }
+
+    function start() {
+      beacons = makeBoard(seed);
+      history.length = 0;
+      render();
+    }
+
+    undo.addEventListener('click', () => {
+      if (history.length === 0) return;
+      flip(beacons, history.pop());
+      render();
+    });
+    document.querySelector('#reset').addEventListener('click', start);
+    document.querySelector('#next').addEventListener('click', () => {
+      seed = (seed + 1) >>> 0;
+      start();
+    });
+    start();
+  </script>
+</body>
+</html>

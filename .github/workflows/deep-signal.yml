@@ -1,0 +1,61 @@
+name: Deploy Deep Signal
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - arcade/index.html
+      - .github/workflows/deep-signal.yml
+  schedule:
+    - cron: '24 7 * * 1'
+
+concurrency:
+  group: deep-signal-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Choose the starting puzzle
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROFILE_OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+
+          query='query($login: String!) {
+            user(login: $login) {
+              contributionsCollection {
+                contributionCalendar {
+                  weeks { contributionDays { contributionCount date } }
+                }
+              }
+            }
+          }'
+
+          if data=$(gh api graphql -f query="$query" -f login="$PROFILE_OWNER" \
+              --jq '.data.user.contributionsCollection.contributionCalendar.weeks' 2>/dev/null) \
+              && [[ -n "$data" && "$data" != "null" && "$data" != "[]" ]]; then
+            read -r hash _ < <(printf '%s' "$data" | sha256sum)
+            seed=$((16#${hash:0:8}))
+            sed -i "s/name=\"puzzle-seed\" content=\"190318\"/name=\"puzzle-seed\" content=\"$seed\"/" arcade/index.html
+          else
+            echo "Contribution data could not be read. Deploying the built-in puzzle."
+          fi
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: arcade
+      - name: Deploy to GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4
