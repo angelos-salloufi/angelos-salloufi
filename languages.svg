@@ -7,27 +7,27 @@
 <text x="22" y="54" fill="#a7bbc6" font-size="12">Public repositories · share of code bytes</text>
 <clipPath id="bar"><rect x="22" y="69" width="426" height="9" rx="4.5"/></clipPath>
 <g clip-path="url(#bar)">
-<rect x="22.0000" y="69" width="339.5718" height="9" fill="#70eadb"/>
-<rect x="361.5718" y="69" width="82.3388" height="9" fill="#ffd675"/>
-<rect x="443.9105" y="69" width="0.9594" height="9" fill="#80afff"/>
-<rect x="444.8699" y="69" width="0.7343" height="9" fill="#ee91b9"/>
-<rect x="445.6042" y="69" width="0.6521" height="9" fill="#c5a5ff"/>
-<rect x="446.2563" y="69" width="0.4630" height="9" fill="#ff9f79"/>
-<rect x="446.7193" y="69" width="1.2807" height="9" fill="#8c9cae"/>
+<rect x="22.0000" y="69" width="92.2164" height="9" fill="#70eadb"/>
+<rect x="114.2164" y="69" width="70.5758" height="9" fill="#ffd675"/>
+<rect x="184.7923" y="69" width="62.6798" height="9" fill="#80afff"/>
+<rect x="247.4721" y="69" width="44.5026" height="9" fill="#ee91b9"/>
+<rect x="291.9747" y="69" width="43.9614" height="9" fill="#c5a5ff"/>
+<rect x="335.9360" y="69" width="29.4867" height="9" fill="#ff9f79"/>
+<rect x="365.4228" y="69" width="82.5772" height="9" fill="#8c9cae"/>
 </g>
 <circle cx="28" cy="100" r="5" fill="#70eadb"/>
-<text x="41" y="104" fill="#e6f4f4" font-size="13">Jupyter Notebook 79.7%</text>
+<text x="41" y="104" fill="#e6f4f4" font-size="13">C++ 21.6%</text>
 <circle cx="246" cy="100" r="5" fill="#ffd675"/>
-<text x="259" y="104" fill="#e6f4f4" font-size="13">HTML 19.3%</text>
+<text x="259" y="104" fill="#e6f4f4" font-size="13">Java 16.6%</text>
 <circle cx="28" cy="128" r="5" fill="#80afff"/>
-<text x="41" y="132" fill="#e6f4f4" font-size="13">C++ 0.2%</text>
+<text x="41" y="132" fill="#e6f4f4" font-size="13">JavaScript 14.7%</text>
 <circle cx="246" cy="128" r="5" fill="#ee91b9"/>
-<text x="259" y="132" fill="#e6f4f4" font-size="13">Java 0.2%</text>
+<text x="259" y="132" fill="#e6f4f4" font-size="13">Python 10.4%</text>
 <circle cx="28" cy="156" r="5" fill="#c5a5ff"/>
-<text x="41" y="160" fill="#e6f4f4" font-size="13">JavaScript 0.2%</text>
+<text x="41" y="160" fill="#e6f4f4" font-size="13">C 10.3%</text>
 <circle cx="246" cy="156" r="5" fill="#ff9f79"/>
-<text x="259" y="160" fill="#e6f4f4" font-size="13">Python 0.1%</text>
+<text x="259" y="160" fill="#e6f4f4" font-size="13">Yacc 6.9%</text>
 <circle cx="28" cy="184" r="5" fill="#8c9cae"/>
-<text x="41" y="188" fill="#e6f4f4" font-size="13">Other 0.3%</text>
+<text x="41" y="188" fill="#e6f4f4" font-size="13">Other 19.4%</text>
 </g>
 </svg>
