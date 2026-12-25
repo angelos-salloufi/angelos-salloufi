@@ -5,28 +5,9 @@
 </p>
 
 <p align="center"><strong>Programming languages</strong></p>
-<table align="center">
-  <tr>
-    <td><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/python/python-original.svg" alt="" width="24" height="24" align="middle">&nbsp; Python</td>
-    <td><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/java/java-original.svg" alt="" width="24" height="24" align="middle">&nbsp; Java</td>
-    <td><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/javascript/javascript-original.svg" alt="" width="24" height="24" align="middle">&nbsp; JavaScript</td>
-  </tr>
-  <tr>
-    <td><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/typescript/typescript-original.svg" alt="" width="24" height="24" align="middle">&nbsp; TypeScript</td>
-    <td><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/cplusplus/cplusplus-original.svg" alt="" width="24" height="24" align="middle">&nbsp; C++</td>
-    <td><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/c/c-original.svg" alt="" width="24" height="24" align="middle">&nbsp; C</td>
-  </tr>
-  <tr>
-    <td><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/csharp/csharp-original.svg" alt="" width="24" height="24" align="middle">&nbsp; C#</td>
-    <td><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/scala/scala-original.svg" alt="" width="24" height="24" align="middle">&nbsp; Scala</td>
-    <td>SQL</td>
-  </tr>
-  <tr>
-    <td>PL/SQL</td>
-    <td><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/html5/html5-original.svg" alt="" width="24" height="24" align="middle">&nbsp; HTML</td>
-    <td><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/css3/css3-original.svg" alt="" width="24" height="24" align="middle">&nbsp; CSS</td>
-  </tr>
-</table>
+<p align="center">
+  <img src="./language-badges.svg" alt="Python, Java, JavaScript, TypeScript, C++, C, C#, Scala, SQL, MATLAB, HTML, CSS" width="393" height="98">
+</p>
 
 <p align="center"><strong>Tools and platforms</strong></p>
 <table align="center">
@@ -58,7 +39,7 @@
   <tr>
     <td><img src="https://cdn.jsdelivr.net/gh/jpsantoscosta/cloud-diagram-icons@7b42ed2e47b8e517c1836cfe412f3fcca622cbbb/icons/microsoft/power-platform/product/power-apps.svg" alt="" width="24" align="middle">&nbsp; Microsoft Power Apps</td>
     <td><img src="https://cdn.jsdelivr.net/gh/jpsantoscosta/cloud-diagram-icons@7b42ed2e47b8e517c1836cfe412f3fcca622cbbb/icons/microsoft/power-platform/product/microsoft-copilot-studio.svg" alt="" width="24" align="middle">&nbsp; Microsoft Copilot Studio</td>
-    <td>FTP</td>
+    <td><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/filezilla/filezilla-original.svg" alt="FileZilla" title="FileZilla" width="24" align="middle">&nbsp; FileZilla</td>
   </tr>
 </table>
 
