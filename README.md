@@ -5,22 +5,28 @@
 </p>
 
 <p align="center"><strong>Programming languages</strong></p>
-<p align="center">
-  <img alt="Python" src="https://img.shields.io/badge/Python-253449?style=flat-square&amp;logo=python&amp;logoColor=FFD343">
-  <img alt="Java" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/java/java-original-wordmark.svg" height="28" align="middle">
-  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-253449?style=flat-square&amp;logo=javascript&amp;logoColor=F7DF1E">
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-253449?style=flat-square&amp;logo=typescript&amp;logoColor=8AC5FF">
-  <br>
-  <img alt="C++" src="https://img.shields.io/badge/C%2B%2B-253449?style=flat-square&amp;logo=cplusplus&amp;logoColor=9ED0FF">
-  <img alt="C" src="https://img.shields.io/badge/C-253449?style=flat-square&amp;logo=c&amp;logoColor=A8B9CC">
-  <img alt="C#" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/csharp/csharp-original.svg" height="23" align="middle">
-  <img alt="Scala" src="https://img.shields.io/badge/Scala-253449?style=flat-square&amp;logo=scala&amp;logoColor=FF9E98">
-  <br>
-  <img alt="SQL" src="https://img.shields.io/badge/%F0%9F%97%84%EF%B8%8F%20SQL-253449?style=flat-square">
-  <img alt="PL/SQL" src="https://img.shields.io/badge/PL%2FSQL-253449?style=flat-square">
-  <img alt="HTML" src="https://img.shields.io/badge/HTML-253449?style=flat-square&amp;logo=html5&amp;logoColor=FF9A76">
-  <img alt="CSS" src="https://img.shields.io/badge/CSS-253449?style=flat-square&amp;logo=css&amp;logoColor=B5A5FF">
-</p>
+<table align="center">
+  <tr>
+    <td><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/python/python-original.svg" alt="" width="24" height="24" align="middle">&nbsp; Python</td>
+    <td><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/java/java-original.svg" alt="" width="24" height="24" align="middle">&nbsp; Java</td>
+    <td><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/javascript/javascript-original.svg" alt="" width="24" height="24" align="middle">&nbsp; JavaScript</td>
+  </tr>
+  <tr>
+    <td><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/typescript/typescript-original.svg" alt="" width="24" height="24" align="middle">&nbsp; TypeScript</td>
+    <td><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/cplusplus/cplusplus-original.svg" alt="" width="24" height="24" align="middle">&nbsp; C++</td>
+    <td><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/c/c-original.svg" alt="" width="24" height="24" align="middle">&nbsp; C</td>
+  </tr>
+  <tr>
+    <td><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/csharp/csharp-original.svg" alt="" width="24" height="24" align="middle">&nbsp; C#</td>
+    <td><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/scala/scala-original.svg" alt="" width="24" height="24" align="middle">&nbsp; Scala</td>
+    <td>SQL</td>
+  </tr>
+  <tr>
+    <td>PL/SQL</td>
+    <td><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/html5/html5-original.svg" alt="" width="24" height="24" align="middle">&nbsp; HTML</td>
+    <td><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/css3/css3-original.svg" alt="" width="24" height="24" align="middle">&nbsp; CSS</td>
+  </tr>
+</table>
 
 <p align="center"><strong>Tools and platforms</strong></p>
 <table align="center">
